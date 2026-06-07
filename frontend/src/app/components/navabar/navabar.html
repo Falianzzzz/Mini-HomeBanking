@@ -1,0 +1,18 @@
+<nav class="app-navbar">
+  <div class="nav-group">
+    <a routerLink="/deposit" routerLinkActive="active">Deposito</a>
+    <a routerLink="/prelievo" routerLinkActive="active">Prelievo</a>
+  </div>
+
+  <a routerLink="/home" class="brand" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <span class="brand-icon">◆</span>
+    <span class="brand-text">HomeBanking</span>
+  </a>
+
+  <div class="nav-group">
+    <a routerLink="/saldo" routerLinkActive="active">Saldo</a>
+    <a routerLink="/movimenti" routerLinkActive="active">Movimenti</a>
+    <a routerLink="/converti-fiat" routerLinkActive="active">Fiat</a>
+    <a routerLink="/converti-crypto" routerLinkActive="active">Crypto</a>
+  </div>
+</nav>

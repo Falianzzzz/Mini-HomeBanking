@@ -1,0 +1,618 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg:           #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary:  #f0f2f5;
+  --surface:      #ffffff;
+  --surface-alt:  #f5f7fb;
+  --border:       #e5e7eb;
+  --border-light: #f0f0f0;
+  --text:         #0f0f0f;
+  --text-secondary: #6b7280;
+  --text-tertiary:  #9ca3af;
+  --accent:       #3b82f6;
+  --accent-light: #93c5fd;
+  --accent-dark:  #1e40af;
+  --success:      #10b981;
+  --warning:      #f59e0b;
+  --danger:       #ef4444;
+  --danger-light: #fecaca;
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    16px;
+  --radius-xl:    20px;
+  --shadow-xs:    0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-sm:    0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px 0 rgba(0,0,0,0.06);
+  --shadow-md:    0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg:    0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-xl:    0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --font-sans:    'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'Geist Mono', monospace;
+  --transition:   all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:             #0a0a0a;
+    --bg-secondary:   #141414;
+    --bg-tertiary:    #1a1a1a;
+    --surface:        #111111;
+    --surface-alt:    #1a1a1a;
+    --border:         #2d2d2d;
+    --border-light:   #262626;
+    --text:           #f5f5f5;
+    --text-secondary: #b0b0b0;
+    --text-tertiary:  #808080;
+    --accent:         #60a5fa;
+    --accent-light:   #93c5fd;
+    --accent-dark:    #3b82f6;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ── Navbar ────────────────────────────────────────────── */
+
+.app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-light);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.app-navbar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.app-navbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-navbar::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 2px;
+}
+
+.app-navbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.app-navbar a:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text);
+}
+
+.app-navbar a.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+
+.page-title {
+  font-size: clamp(1.875rem, 5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 8px 0;
+  color: var(--text);
+}
+
+.page-subtitle {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin: 0 0 24px 0;
+  line-height: 1.6;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-section {
+  margin-top: 24px;
+}
+
+/* ── Cards & Sections ───────────────────────────────────── */
+
+.section-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.section-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-light);
+}
+
+/* ── Form Elements ───────────────────────────────────────── */
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+input[type='number'],
+input[type='text'],
+input[type='email'],
+input[type='password'],
+textarea,
+select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.9375rem;
+  outline: none;
+  transition: var(--transition);
+  appearance: none;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  padding: 12px 14px;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+  user-select: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-dark);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(59, 130, 246, 0.2);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--border);
+  border-color: var(--border-light);
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-danger:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(239, 68, 68, 0.2);
+}
+
+/* ── Movimento Card ────────────────────────────────────── */
+
+.movimento-card {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.movimento-card:hover {
+  border-color: var(--accent-light);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.movimento-link {
+  display: block;
+  padding: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.movimento-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.movimento-card p {
+  margin: 4px 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.movimento-card p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.movimento-card p:first-child {
+  margin-top: 0;
+}
+
+.movimento-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Saldo Display ────────────────────────────────────── */
+
+.saldo-box {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  margin-top: 24px;
+  color: #ffffff;
+}
+
+
+.saldo-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.saldo-ammontare {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  word-spacing: 9999px;
+}
+
+/* ── Dettaglio Card ────────────────────────────────────── */
+
+.dettaglio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dettaglio-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+}
+
+.dettaglio-row label {
+  font-weight: 600;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.dettaglio-row value {
+  color: var(--text-secondary);
+  text-align: right;
+  flex: 1;
+  margin-left: 16px;
+  word-break: break-word;
+}
+
+/* ── Feedback Messages ─────────────────────────────────── */
+
+.success {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--success);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.success::before {
+  content: '✓';
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--danger);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.error::before {
+  content: '!';
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────── */
+
+.muted {
+  color: var(--text-tertiary);
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+
+.gap-1 { gap: 4px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+
+/* ── Responsive Design ────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 16px 12px;
+  }
+
+  .section-card {
+    padding: 20px 16px;
+  }
+
+  .page-title {
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+  }
+
+  .saldo-box {
+    padding: 24px 20px;
+  }
+
+  .saldo-ammontare {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 0.875rem;
+  }
+
+  .app-navbar a {
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+  }
+
+  .dettaglio-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dettaglio-row value {
+    text-align: left;
+    margin-left: 0;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 12px 8px;
+  }
+
+  .section-card {
+    padding: 16px 12px;
+  }
+
+  .page-title {
+    font-size: 1.375rem;
+    margin-bottom: 4px;
+  }
+
+  .page-subtitle {
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .movimento-card {
+    margin-bottom: 8px;
+  }
+
+  .movimento-link {
+    padding: 12px;
+  }
+}
+
+/* ── Print Styles ────────────────────────────────────── */
+
+@media print {
+  .app-navbar {
+    display: none;
+  }
+
+  button {
+    display: none;
+  }
+}
